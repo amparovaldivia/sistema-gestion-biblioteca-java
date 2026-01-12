@@ -1,0 +1,45 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="archivo_gestion_biblioteca" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ada1d64a-15fa-4b4e-9a20-778b8cd3fd94">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter (2)"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="net.sf.jasperreports.print.create.bookmarks" value="true"/>
+	<property name="net.sf.jasperreports.data.adapter" value="bibliotecaadaptador"/>
+	<dataset name="Empty Dataset1" uuid="c5ecd30e-a637-4a47-a750-bc0042ac2535"/>
+	<dataset name="Dataset1" uuid="691e8104-1fed-430d-9862-d3dfb4dc54b2">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<query language="sql"><![CDATA[]]></query>
+		<field name="nombre" class="java.lang.String"/>
+		<field name="titulo" class="java.lang.String"/>
+	</dataset>
+	<parameter name="LIBROS_NOMBRES" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<query language="sql"><![CDATA[]]></query>
+	<field name="nombre" class="java.lang.String"/>
+	<field name="titulo" class="java.lang.String"/>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="textField" uuid="17d27c70-9b68-4799-8f50-8b082cc18546" x="130" y="12" width="270" height="67" fontName="Algerian" hTextAlign="Center">
+			<expression><![CDATA["Reporte en JasperReport con NetBeans para gestion de biblioteca. "]]></expression>
+		</element>
+	</title>
+	<pageHeader height="35" splitType="Stretch"/>
+	<columnHeader height="61" splitType="Stretch"/>
+	<detail>
+		<band height="330" splitType="Stretch">
+			<element kind="component" uuid="14ff3e89-9845-4249-8cee-c2d81bbe6229" x="15" y="0" width="500" height="130">
+				<component kind="list">
+					<datasetRun uuid="64364535-8f0a-4c96-8fe4-71398294159c" subDataset="Dataset1">
+						<dataSourceExpression><![CDATA[$P{LIBROS_NOMBRES}]]></dataSourceExpression>
+					</datasetRun>
+					<contents height="130" width="500">
+						<element kind="textField" uuid="3f2bddc9-05ed-4871-a0c0-3f97252515f8" x="38" y="14" width="352" height="30">
+							<expression><![CDATA[$F{nombre}  + " - " +$F{titulo}]]></expression>
+						</element>
+					</contents>
+				</component>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="54" splitType="Stretch"/>
+	<summary height="42" splitType="Stretch"/>
+</jasperReport>
